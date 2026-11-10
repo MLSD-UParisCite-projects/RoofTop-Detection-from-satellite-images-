@@ -1,0 +1,1 @@
+run_id,date,member,git_commit,experiment,config_file,config_hash,model,weights,seed,epochs,imgsz,train_split,eval_split,preproc_ops,map50,map50_95,precision,recall,f1,conf_thr,iou_pixel,dice_pixel,area_rel_err,area_signed_err,time_per_km2_s,notes

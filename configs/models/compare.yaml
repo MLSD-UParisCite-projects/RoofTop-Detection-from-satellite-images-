@@ -1,0 +1,2 @@
+inherit: configs/base.yaml   # + best preprocessing found in the ablation
+models: [yolo11s-seg, maskrcnn_r50_fpn_v2, rtdetr-l, detr-resnet-50, sam3_text_roof, yolo_boxes_to_sam3]

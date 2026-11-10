@@ -1,0 +1,3 @@
+inherit: configs/base.yaml
+preprocessing:
+  clahe: {enabled: true, clip_limit: 2.0, grid: 8}

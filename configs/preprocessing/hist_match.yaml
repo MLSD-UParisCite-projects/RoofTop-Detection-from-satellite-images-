@@ -1,0 +1,3 @@
+inherit: configs/base.yaml
+preprocessing:
+  hist_match: {enabled: true, reference: train_median_hist}

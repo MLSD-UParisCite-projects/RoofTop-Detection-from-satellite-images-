@@ -1,0 +1,36 @@
+# --- Data & heavy artefacts: NEVER on GitHub (rule of the cahier des charges) ---
+data/raw/
+data/interim/
+data/processed/
+data/external/
+!data/**/.gitkeep
+!data/README.md
+!data/splits/*.csv
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+!docs/figures/*.png
+!results/figures/**/*.png
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+weights/
+results/runs/
+results/predictions/
+runs/
+wandb/
+mlruns/
+# --- Python / env ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,4 @@
+inherit: configs/base.yaml
+domain:
+  source: toulouse_xyz20
+  targets: [ign_toulouse_sameplace, ign_other_city, inria_vienna]

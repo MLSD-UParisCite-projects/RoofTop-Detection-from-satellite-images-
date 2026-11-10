@@ -1,0 +1,38 @@
+# Base configuration: every experiment config inherits from this file and overrides keys.
+project: toits-satellite-pretraitement
+seed: 0
+data:
+  root: data/raw/toulouse_xyz20
+  splits_csv: data/splits/splits_v1.csv
+  zoom: 20                 # XYZ zoom of the tile names
+  tile_px: 1024            # stored size (upsampled; effective detail ~5-11 cm, see PLAN §3)
+  gsd_m: 0.0270            # nominal ground metres per pixel at lat 43.60 (to confirm with the teacher)
+  crs_area: EPSG:2154      # Lambert-93: compute areas here, never in Web Mercator
+tiling:
+  enabled: false
+  size: 512
+  overlap: 96
+  merge: nms               # nms | wbf | greedy_nmm | union
+  merge_iou: 0.5
+preprocessing:            # applied at train AND inference, in this order
+  resize: {enabled: false, target_gsd_m: 0.30}
+  normalize: {enabled: false, mode: global}          # global (train stats) | per_image
+  reinhard: {enabled: false, reference: train_mean}  # Lab colour transfer
+  clahe: {enabled: false, clip_limit: 2.0, grid: 8}  # on L channel only
+  gamma: {enabled: false, gamma: 1.0, auto: false}
+  retinex: {enabled: false, sigmas: [15, 80, 250]}
+  hist_match: {enabled: false, reference: train_median_hist}
+augmentation:             # train ONLY
+  d4: false                # rot90 + flips
+  brightness_contrast: false
+  random_hist_match: false # "Randomized Histogram Matching" (Yaras et al. 2021)
+model:
+  name: yolo11s-seg
+  epochs: 30
+  imgsz: 1024
+  batch: 8
+  # Ultralytics' built-in augmentations are FROZEN for the ablation (see PLAN §7.2)
+  ultra_aug: {mosaic: 0.0, hsv_h: 0.0, hsv_s: 0.0, hsv_v: 0.0, fliplr: 0.0, flipud: 0.0, degrees: 0.0, scale: 0.0, translate: 0.0, erasing: 0.0}
+eval:
+  conf_thr: 0.25
+  size_bins_m2: [0, 50, 200, 1000, 1.0e9]
