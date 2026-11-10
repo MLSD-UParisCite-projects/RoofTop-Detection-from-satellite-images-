@@ -1,7 +1,5 @@
 # Détection de toits sur images aériennes – focus prétraitement
 
-Projet « Analyse et restitution » – Sujet 2 (proposé par Ikram Chourib). Soutenance le 15/03/2027.
-
 ## Problématique
 
 À **modèle fixé** (YOLO11-seg, 30 époques, graine fixe), quels prétraitements rendent les images
@@ -21,12 +19,6 @@ pas un modèle de plus.
 | Métriques | mAP@0.5, mAP@0.5:0.95, P/R/F1, IoU/Dice pixel, erreur relative de surface, écart source/cible, temps/km² |
 
 Plan détaillé : **[PLAN.md](PLAN.md)**.
-
-## Rôles
-
-| Membre A – Données et prétraitement | Membre B – Modèles et évaluation |
-|---|---|
-| Téléchargement, découpage par zone, conversion des annotations, pipeline de prétraitement, tuilage/reconstitution, SAM 3, surface, carte, démo | Contrôle visuel, stats de tailles, augmentation, YOLO, Mask R-CNN, DETR, mAP/IoU, écart source/cible, graines, tableaux/figures |
 
 ## Installation
 
