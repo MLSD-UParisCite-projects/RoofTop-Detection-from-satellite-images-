@@ -52,6 +52,17 @@ def get_git_commit(short: bool = True) -> str:
         return "unknown"
 
 
+def get_git_user() -> str:
+    """Return the configured ``git config user.name``, or ``'unknown'`` if unavailable."""
+    try:
+        out = subprocess.check_output(
+            ["git", "config", "user.name"], stderr=subprocess.DEVNULL, text=True
+        )
+        return out.strip() or "unknown"
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
 def _read_existing_columns(csv_path: Path) -> list[str]:
     with csv_path.open("r", encoding="utf-8", newline="") as fh:
         reader = csv.reader(fh)
@@ -78,7 +89,7 @@ def log_experience(
 
     Respects the exact column schema already present in ``csv_path`` (or
     ``EXPERIENCE_COLUMNS`` when creating a new file). Automatically fills
-    ``date``, ``git_commit``, and ``run_id`` when omitted.
+    ``date``, ``member``, ``git_commit``, and ``run_id`` when omitted.
     """
     path = Path(csv_path)
     file_exists_and_nonempty = path.is_file() and path.stat().st_size > 0
@@ -98,6 +109,8 @@ def log_experience(
 
     if "date" in normalized and normalized["date"] == "":
         normalized["date"] = now.isoformat(timespec="seconds")
+    if "member" in normalized and normalized["member"] == "":
+        normalized["member"] = get_git_user()
     if "git_commit" in normalized and normalized["git_commit"] == "":
         normalized["git_commit"] = get_git_commit(short=True)
     if "run_id" in normalized and normalized["run_id"] == "":

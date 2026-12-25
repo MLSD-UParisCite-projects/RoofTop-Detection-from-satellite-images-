@@ -184,6 +184,20 @@ class TestLogging(unittest.TestCase):
             with self.assertRaises(ValueError):
                 log_experience({"unknown_metric": 1.0}, csv_path=tmp_csv)
 
+    def test_member_autofilled_from_git_user(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_csv = Path(tmp) / "experiences.csv"
+            with patch("src.utils.logging.get_git_user", return_value="Oussama KHALDI"):
+                logged = log_experience({"experiment": "auto_member"}, csv_path=tmp_csv)
+            self.assertEqual(logged["member"], "Oussama KHALDI")
+
+            with patch("src.utils.logging.get_git_user", return_value="Oussama KHALDI"):
+                explicit = log_experience(
+                    {"experiment": "explicit_member", "member": "Monsef"},
+                    csv_path=tmp_csv,
+                )
+            self.assertEqual(explicit["member"], "Monsef")
+
 
 class TestDevice(unittest.TestCase):
     def test_auto_selects_cpu_without_cuda(self) -> None:
